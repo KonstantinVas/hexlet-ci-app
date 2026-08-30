@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методичка: Фарм Facebook-аккаунта под органическое развитие страницы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 30px 15px;
+            color: #1c1e21;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #1877f2;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 14px;
+            border-radius: 16px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 14px;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1877f2;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .num {
+            background: #1877f2;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .section p,
+        .section li {
+            font-size: 14px;
+            line-height: 1.75;
+            color: #4a4a4a;
+            margin-bottom: 8px;
+        }
+
+        .section ul {
+            margin-left: 18px;
+            margin-bottom: 14px;
+        }
+
+        .warning-box {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 14px 0;
+        }
+
+        .warning-box strong {
+            color: #c53030;
+        }
+
+        .tip-box {
+            background: #f0fff4;
+            border-left: 4px solid #38a169;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 14px 0;
+        }
+
+        .tip-box strong {
+            color: #276749;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 14px 0;
+        }
+
+        .info-box strong {
+            color: #2c5282;
+        }
+
+        .checklist-section {
+            background: #f7fafc;
+            border-radius: 14px;
+            padding: 26px;
+            margin-top: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .checklist-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 14px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checklist-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: #1877f2;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checklist-item .check-text {
+            flex: 1;
+        }
+
+        .checklist-item .check-label {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 13.5px;
+        }
+
+        .checklist-item .check-desc {
+            font-size: 12.5px;
+            color: #718096;
+        }
+
+        .checklist-item .check-term {
+            font-size: 11px;
+            color: #1877f2;
+            font-weight: 600;
+            background: #ebf8ff;
+            padding: 2px 8px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #1877f2;
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 6px;
+        }
+
+        .phase-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a0aec0;
+            margin: 18px 0 10px 4px;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 24px 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px 30px;
+            background: #f7fafc;
+            color: #a0aec0;
+            font-size: 11px;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 16px auto 0;
+            padding: 8px 20px;
+            background: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #cbd5e0;
+        }
+    </style>
+    <base target="_blank">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Методичка: Фарм Facebook-аккаунта<br>под органическое развитие страницы</h1>
+            <div class="subtitle">Молдавская SIM-карта · Молдавские мобильные прокси · Регистрация с нуля</div>
+            <div class="badge">МОЛДОВА · 2026</div>
+        </div>
+        <div class="content">
+            <div class="section">
+                <div class="section-title"><span class="num">1</span> Подготовка инфраструктуры</div>
+                <p><strong>Браузер:</strong> новый профиль Chrome/Edge или антидетект (Dolphin, AdsPower). Один профиль
+                    — один аккаунт.</p>
+                <p><strong>Язык интерфейса:</strong> румынский или русский (в зависимости от языка будущей страницы).
+                    Румынский предпочтительнее под молдавский IP.</p>
+                <p><strong>Часовой пояс:</strong> EEST (Кишинёв, UTC+3). Геолокация отключена или подменена под Кишинёв.
+                </p>
+                <div class="info-box">
+                    <strong>Прокси:</strong> только молдавские мобильные (Orange Moldova, Moldcell). Проверьте на
+                    whoer.net: IP должен быть мобильным, DNS совпадать с гео, WebRTC отключён. <strong>Правило:</strong>
+                    один аккаунт = один прокси. IP не меняйте минимум 2 недели.
+                </div>
+                <div class="tip-box">
+                    <strong>SIM-карта:</strong> физическая молдавская SIM (Orange/Молдселл), активная для SMS. Номер
+                    должен быть «чистым» — не привязан к ранее заблокированным аккаунтам. Храните SIM под рукой:
+                    Facebook может запросить повторное подтверждение.
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title"><span class="num">2</span> Регистрация аккаунта</div>
+                <p><strong>Создание профиля:</strong></p>
+                <ul>
+                    <li>Зайдите на <strong>facebook.com</strong> через прокси.</li>
+                    <li>Укажите: имя, фамилию (реалистичные), мобильный номер, пароль, дату рождения (21–45 лет).</li>
+                    <li>Подтвердите номер через SMS.</li>
+                    <li>Привяжите <strong>реальную почту</strong> Gmail или Outlook (зарегистрируйте заранее с тем же
+                        именем).</li>
+                </ul>
+                <p><strong>Первичное оформление (день 1):</strong></p>
+                <ul>
+                    <li><strong>Аватар:</strong> качественное фото лица (нейтральное, но реалистичное). Не мем, не
+                        логотип.</li>
+                    <li><strong>Обложка:</strong> нейтральное изображение (город, природа, абстракция). Не коммерческое.
+                    </li>
+                    <li><strong>Информация:</strong> заполните «О себе», место работы, город (Кишинёв, Бельцы, Кагул),
+                        образование.</li>
+                    <li><strong>Фото:</strong> добавьте 3–5 фото в альбом с интервалом в 1–2 дня. Жизненные моменты:
+                        кофе, прогулка, книга.</li>
+                </ul>
+                <div class="warning-box">
+                    <strong>Чего избегать в первые дни:</strong><br>
+                    • Не указывайте ссылки на внешние сайты.<br>
+                    • Не создавайте страницу в первые 48 часов.<br>
+                    • Не добавляйте 50 друзей за раз.
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title"><span class="num">3</span> Фарм под «живого» пользователя — 14–28 дней</div>
+                <p>Цель: Facebook должен воспринимать аккаунт как профиль реального человека, который ведёт активную
+                    социальную жизнь.</p>
+                <div class="info-box">
+                    <strong>Неделя 1: Пассивное погружение</strong><br>
+                    • 20–30 минут в день, в разное время (утро, вечер).<br>
+                    • Листайте ленту, ставьте 5–8 лайков.<br>
+                    • Подпишитесь на 8–12 публичных страниц (новости Молдовы, кулинария, путешествия).<br>
+                    • Посмотрите 3–5 видео до конца. Зайдите в Marketplace.<br>
+                    • <strong>Не делайте:</strong> не добавляйте друзей, не пишите в Messenger.
+                </div>
+                <div class="info-box">
+                    <strong>Неделя 2: Социализация</strong><br>
+                    • Добавьте 3–5 друзей через «Люди, которых вы можете знать» (молдавские аккаунты).<br>
+                    • Прокомментируйте 2–3 поста нейтрально.<br>
+                    • Поставьте реакции на 4–5 Stories.<br>
+                    • Присоединитесь к 3–4 группам по интересам (не коммерческим).<br>
+                    • Опубликуйте <strong>первый пост:</strong> фото + текст 2–3 предложения о своём дне.
+                </div>
+                <div class="info-box">
+                    <strong>Неделя 3–4: Углубление</strong><br>
+                    • Публикуйте 1 пост в 3–4 дня (жизнь, мысли, репост с комментарием).<br>
+                    • Добавьте ещё 5–8 друзей.<br>
+                    • Поучаствуйте в обсуждении в 1–2 группах.<br>
+                    • Зайдите в Events, отметьте «Интересуется» на 1–2 мероприятия в Кишинёве.<br>
+                    • Потратьте $1–2 на boost поста (добавляет платёжного доверия).
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title"><span class="num">4</span> Создание бизнес-страницы</div>
+                <div class="warning-box">
+                    <strong>Когда создавать:</strong> не раньше 10–14 дня фарма. Аккаунт должен иметь историю
+                    активности, друзей, подписок.
+                </div>
+                <p><strong>Процесс создания:</strong></p>
+                <ul>
+                    <li>Зайдите в меню «Страницы» → «Создать страницу».</li>
+                    <li><strong>Тип:</strong> «Бизнес или бренд».</li>
+                    <li><strong>Название:</strong> чёткое, без спама. Например: «Bucătăria Mamei», «Travel Moldova». Не
+                        используйте ALL CAPS.</li>
+                    <li><strong>Категория:</strong> выберите максимально точную (2–3 категории).</li>
+                    <li><strong>Описание:</strong> 2–3 предложения. Без ссылок, без обещаний «лучший в мире».</li>
+                </ul>
+                <p><strong>Оформление страницы:</strong></p>
+                <ul>
+                    <li><strong>Аватар:</strong> логотип или качественное фото (не менее 400×400 px).</li>
+                    <li><strong>Обложка:</strong> 820×312 px, информативная, но не перегруженная текстом.</li>
+                    <li><strong>Кнопка действия:</strong> пока не трогайте в первую неделю.</li>
+                    <li><strong>Разделы:</strong> заполните «О нас», часы работы, город.</li>
+                </ul>
+            </div>
+            <div class="section">
+                <div class="section-title"><span class="num">5</span> Развитие страницы и сообщества</div>
+                <div class="info-box">
+                    <strong>Первые публикации (неделя 1 после создания):</strong><br>
+                    • 1 пост в 1–2 дня.<br>
+                    • Форматы: фото + текст, короткое видео (30–60 сек), опрос.<br>
+                    • Контент: полезный, нейтральный, без прямых продаж. Советы, истории, behind the scenes.<br>
+                    • Не публикуйте 5 постов подряд, не используйте одинаковые тексты/хэштеги.
+                </div>
+                <p><strong>Набор первой аудитории:</strong></p>
+                <ul>
+                    <li>Пригласите 10–15 друзей с личного профиля поставить лайк (по 2–3 в день).</li>
+                    <li>Подпишитесь на 5–10 страниц конкурентов/смежных ниш, оставьте осмысленные комментарии от имени
+                        страницы (1–2 в день).</li>
+                    <li><strong>Не покупайте</strong> фейковые лайки — это убивает охваты.</li>
+                </ul>
+                <p><strong>Вовлечённость:</strong></p>
+                <ul>
+                    <li>Отвечайте на комментарии в течение 1–2 часов.</li>
+                    <li>Репостите контент подписчиков с благодарностью.</li>
+                    <li>Проводите интерактивы: «Что выберете: A или B?», «Делитесь мнением».</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>Stories и Reels:</strong><br>
+                    • Stories: 3–5 раз в неделю (опросы, слайды, анонсы постов).<br>
+                    • Reels: 1–2 в неделю. Алгоритм активно продвигает короткие видео. Длина 15–30 секунд, вертикальный
+                    формат.
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title"><span class="num">6</span> Связь профиля и страницы</div>
+                <ul>
+                    <li>Личный профиль — это «лицо админа». Не публикуйте с него спам-ссылки на страницу.</li>
+                    <li>Ведите страницу <strong>только</strong> через интерфейс страницы (переключатель «Вести от имени
+                        страницы»).</li>
+                    <li>Добавьте 1–2 доверенных контакта в роли администраторов (если есть), но не более.</li>
+                </ul>
+            </div>
+            <div class="section">
+                <div class="section-title"><span class="num">7</span> Антибан и поддержание здоровья</div>
+                <ul>
+                    <li><strong>IP-стабильность:</strong> первый месяц не меняйте прокси. Если заходите с телефона —
+                        используйте мобильный интернет той же SIM.</li>
+                    <li><strong>Не массовые действия:</strong> не более 10 лайков/комментариев в час, не более 20 заявок
+                        в друзья в сутки.</li>
+                    <li><strong>Не копируйте</strong> контент дословно — Facebook распознаёт дубли.</li>
+                    <li><strong>Не используйте</strong> сторонние сервисы автопостинга в первый месяц.</li>
+                    <li>Если запросят подтверждение личности — загрузите фото и дождитесь проверки (1–3 дня).</li>
+                </ul>
+            </div>
+            <hr>
+            <div class="checklist-section">
+                <div class="checklist-title">📋 Интерактивный чек-лист</div>
+                <div class="progress-text" id="progressText">Выполнено: 0 из 14</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="phase-label">Подготовка и регистрация</div>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="0" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Подготовка инфраструктуры</div>
+                        <div class="check-desc">Прокси, браузер, SIM, Gmail</div>
+                    </div>
+                    <span class="check-term">День 0</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="1" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Регистрация Facebook</div>
+                        <div class="check-desc">Регистрация + подтверждение SMS</div>
+                    </div>
+                    <span class="check-term">День 1</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="2" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Оформление профиля</div>
+                        <div class="check-desc">Аватар, обложка, инфо, 3–5 фото</div>
+                    </div>
+                    <span class="check-term">День 1–3</span>
+                </label>
+                <div class="phase-label">Фарм аккаунта</div>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="3" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Фарм: неделя 1</div>
+                        <div class="check-desc">Лайки, подписки, лента, Marketplace</div>
+                    </div>
+                    <span class="check-term">День 1–7</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="4" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Фарм: неделя 2</div>
+                        <div class="check-desc">Друзья, комментарии, группы, первый пост</div>
+                    </div>
+                    <span class="check-term">День 8–14</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="5" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Фарм: недели 3–4</div>
+                        <div class="check-desc">Посты, Events, boost за $1–2</div>
+                    </div>
+                    <span class="check-term">День 15–28</span>
+                </label>
+                <div class="phase-label">Создание и развитие страницы</div>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="6" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Создание бизнес-страницы</div>
+                        <div class="check-desc">Page, оформление, описание, аватар, обложка</div>
+                    </div>
+                    <span class="check-term">День 14+</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="7" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Первый контент</div>
+                        <div class="check-desc">1 пост в 1–2 дня, без прямых продаж</div>
+                    </div>
+                    <span class="check-term">Неделя 1</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="8" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Набор аудитории</div>
+                        <div class="check-desc">Приглашение друзей, комментарии от имени страницы</div>
+                    </div>
+                    <span class="check-term">Постоянно</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="9" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Stories и Reels</div>
+                        <div class="check-desc">Stories 3–5/неделю, Reels 1–2/неделю</div>
+                    </div>
+                    <span class="check-term">Постоянно</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="10" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Вовлечённость и ответы</div>
+                        <div class="check-desc">Ответы на комментарии, интерактивы, репосты</div>
+                    </div>
+                    <span class="check-term">Постоянно</span>
+                </label>
+                <div class="phase-label">Масштабирование</div>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="11" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Буст постов</div>
+                        <div class="check-desc">$2–5 на продвижение лучших постов</div>
+                    </div>
+                    <span class="check-term">По необходимости</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="12" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Подготовка к рекламе</div>
+                        <div class="check-desc">BM, Ad Account, привязка карты (если нужно)</div>
+                    </div>
+                    <span class="check-term">По необходимости</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" data-index="13" onchange="updateProgress()">
+                    <div class="check-text">
+                        <div class="check-label">Регулярный аудит</div>
+                        <div class="check-desc">Проверка охватов, аналитика, корректировка стратегии</div>
+                    </div>
+                    <span class="check-term">Еженедельно</span>
+                </label>
+                <button class="reset-btn" onclick="resetProgress()">Сбросить прогресс</button>
+            </div>
+        </div>
+        <div class="footer">
+            Методичка подготовлена для работы с молдавской инфраструктурой · Facebook может запрашивать дополнительную
+            верификацию<br>
+            Прогресс сохраняется автоматически в браузере
+        </div>
+    </div>
+    <script>
+        const STORAGE_KEY = 'fb_org_checklist';
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const state = JSON.parse(saved);
+                    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                    checkboxes.forEach((cb, i) => {
+                        if (state[i] !== undefined) cb.checked = state[i];
+                    });
+                }
+            } catch (e) { }
+            updateProgress(false);
+        }
+
+        function saveState() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const state = Array.from(checkboxes).map(cb => cb.checked);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) { }
+        }
+
+        function updateProgress(shouldSave = true) {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked');
+            const total = checkboxes.length;
+            const done = checked.length;
+            const percent = (done / total) * 100;
+            document.getElementById('progressText').textContent = 'Выполнено: ' + done + ' из ' + total;
+            document.getElementById('progressFill').style.width = percent + '%';
+            if (shouldSave) saveState();
+        }
+
+        function resetProgress() {
+            if (confirm('Сбросить весь прогресс?')) {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(cb => cb.checked = false);
+                try { localStorage.removeItem(STORAGE_KEY); } catch (e) { }
+                updateProgress(false);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadState);
+    </script>
+</body>
+
+</html>
