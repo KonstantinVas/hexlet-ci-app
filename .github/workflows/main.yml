@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
 env:
   CHECK_LABEL: training
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-26.04
@@ -29,6 +31,14 @@ jobs:
       - name: Manual run information
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: echo 'Запуск вручную'
+
+      - name: Check training secret
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
+        run: |
+          test -n "$TRAINING_SECRET"
+          echo 'Training secret is available'
 
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.2.10
