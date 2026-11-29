@@ -11,7 +11,13 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-26.04
+    outputs:
+      report-name: ${{ steps.report-meta.outputs.name }}
     steps:
+      - name: Define report name
+        id: report-meta
+        run: echo 'name=test-report' >> "$GITHUB_OUTPUT"
+
       - name: Show workflow values
         run: |
           echo "$CHECK_LABEL"
@@ -33,14 +39,6 @@ jobs:
       - name: Manual run information
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: echo 'Запуск вручную'
-
-      - name: Check training secret
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        env:
-          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
-        run: |
-          test -n "$TRAINING_SECRET"
-          echo 'Training secret is available'
 
       - name: Read repository information
         env:
@@ -65,6 +63,15 @@ jobs:
 
       - name: Test
         run: mise run test
+
+      - name: Save test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ steps.report-meta.outputs.name }}
+          path: reports/test-results.xml
+          retention-days: 7
+          if-no-files-found: error
 
       - name: Explain failure
         if: ${{ failure() }}
@@ -93,3 +100,17 @@ jobs:
 
       - name: Checks completed
         run: echo 'Both checks passed'
+
+  inspect-report:
+    needs: check
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Download test report
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: ${{ needs.check.outputs.report-name }}
+          path: received-report
+
+      - name: Check downloaded report
+        run: test -s received-report/test-results.xml
