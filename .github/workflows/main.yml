@@ -1,9 +1,30 @@
 name: CI
-on: push
+on:
+  push:
+  workflow_dispatch:
+env:
+  CHECK_LABEL: training
 jobs:
   check:
     runs-on: ubuntu-26.04
     steps:
+      - name: Show workflow values
+        run: |
+          echo "$CHECK_LABEL"
+          echo "$GITHUB_WORKFLOW"
+
+      - name: Show step value
+        env:
+          CHECK_LABEL: local-step
+        run: echo "$CHECK_LABEL"
+
+      - name: Show workflow value again
+        run: echo "$CHECK_LABEL"
+
+      - name: Manual run information
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo 'Запуск вручную'
+
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.2.10
         with:
@@ -14,3 +35,25 @@ jobs:
         run: mise run lint
       - name: Test
         run: mise run test
+
+  parallel-demo:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.2.10
+        with:
+          install: true
+      - name: Setup
+        run: mise run setup
+      - name: Test
+        id: tests
+        background: true
+        run: mise run test
+
+      - name: Lint
+        run: mise run lint
+
+      - name: Wait for tests
+        wait: tests
+      - name: Checks completed
+        run: echo 'Both checks passed'
