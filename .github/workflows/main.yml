@@ -36,10 +36,16 @@ jobs:
           install: true
       - name: Setup
         run: mise run setup
+
       - name: Lint
         run: mise run lint
+
       - name: Test
         run: mise run test
+
+      - name: Explain failure
+        if: ${{ failure() }}
+        run: echo 'Одна из проверок упала. Открой первый шаг с ошибкой.'
 
   parallel-demo:
     runs-on: ubuntu-26.04
