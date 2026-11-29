@@ -1,9 +1,13 @@
 name: CI
 on:
   push:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 env:
   CHECK_LABEL: training
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-26.04
@@ -21,9 +25,33 @@ jobs:
       - name: Show workflow value again
         run: echo "$CHECK_LABEL"
 
+      - name: Show repository label
+        env:
+          LABEL: ${{ vars.CI_LABEL || 'training' }}
+        run: echo "$LABEL"
+
       - name: Manual run information
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: echo 'Запуск вручную'
+
+      - name: Check training secret
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
+        run: |
+          test -n "$TRAINING_SECRET"
+          echo 'Training secret is available'
+
+      - name: Read repository information
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api "repos/$GITHUB_REPOSITORY" --jq '.full_name'
+
+      - name: Show pull request title
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE"
 
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.2.10
@@ -31,10 +59,16 @@ jobs:
           install: true
       - name: Setup
         run: mise run setup
+
       - name: Lint
         run: mise run lint
+
       - name: Test
         run: mise run test
+
+      - name: Explain failure
+        if: ${{ failure() }}
+        run: echo 'Одна из проверок упала. Открой первый шаг с ошибкой.'
 
   parallel-demo:
     runs-on: ubuntu-26.04
@@ -45,6 +79,7 @@ jobs:
           install: true
       - name: Setup
         run: mise run setup
+
       - name: Test
         id: tests
         background: true
@@ -55,5 +90,6 @@ jobs:
 
       - name: Wait for tests
         wait: tests
+
       - name: Checks completed
         run: echo 'Both checks passed'
