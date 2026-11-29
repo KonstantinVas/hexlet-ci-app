@@ -21,6 +21,11 @@ jobs:
       - name: Show workflow value again
         run: echo "$CHECK_LABEL"
 
+      - name: Show repository label
+        env:
+          LABEL: ${{ vars.CI_LABEL || 'training' }}
+        run: echo "$LABEL"
+
       - name: Manual run information
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: echo 'Запуск вручную'
