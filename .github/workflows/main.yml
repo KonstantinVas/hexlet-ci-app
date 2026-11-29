@@ -1,6 +1,8 @@
 name: CI
 on:
   push:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 env:
   CHECK_LABEL: training
@@ -44,6 +46,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api "repos/$GITHUB_REPOSITORY" --jq '.full_name'
+
+      - name: Show pull request title
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE"
 
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.2.10
