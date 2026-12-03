@@ -14,9 +14,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix:
-        os: [ubuntu-24.04, ubuntu-26.04]
+        include:
+          - os: ubuntu-24.04
+            label: baseline
+          - os: ubuntu-26.04
+            label: current
     steps:
       - name: Show workflow values
         run: |
@@ -58,14 +62,14 @@ jobs:
       - name: Setup
         run: mise run setup
 
-      - name: Test
+      - name: Test (${{ matrix.label }})
         run: mise run test
 
       - name: Save test report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: test-report-${{ matrix.os }}
+          name: test-report-${{ matrix.label }}
           path: reports/test-results.xml
           retention-days: 7
           if-no-files-found: error
